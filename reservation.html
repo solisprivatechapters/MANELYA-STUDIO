@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MANELYA STUDIO — Réservez votre appel</title>
+<meta name="description" content="Réservez un appel découverte avec Manelya Studio. Calendrier 2026-2027 et formulaire mariage détaillé." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body class="no-js lang-fr">
+<div class="grain" aria-hidden="true"></div>
+
+<header class="masthead">
+  <a href="index.html" class="masthead__brand">Manelya<span>Studio</span></a>
+  <nav class="tabs">
+    <a class="tab" href="index.html"><span class="fr">Accueil</span><span class="en">Home</span></a>
+    <a class="tab" href="portfolio.html"><span class="fr">Portfolio</span><span class="en">Portfolio</span></a>
+    <a class="tab" href="mariage.html"><span class="fr">Expérience</span><span class="en">Experience</span></a>
+    <a class="tab" href="about.html"><span class="fr">À propos</span><span class="en">About</span></a>
+    <a class="tab is-active" href="reservation.html"><span class="fr">Contact</span><span class="en">Contact</span></a>
+    <a class="tab" href="formation.html"><span class="fr">Formation</span><span class="en">Academy</span></a>
+  </nav>
+  <div class="lang"><button data-lang="fr" class="is-active">FR</button><span>/</span><button data-lang="en">EN</button></div>
+</header>
+
+<main>
+  <section class="avail" style="padding-top:clamp(130px,16vh,200px)">
+    <div class="avail__head">
+      <span class="kicker"><span class="fr">Prise de rendez-vous — 2026 · 2027</span><span class="en">Book a call — 2026 · 2027</span></span>
+      <h2><span class="fr">Réservez votre appel découverte.</span><span class="en">Book your discovery call.</span></h2>
+      <p class="avail__hint"><span class="fr">Choisissez le jour qui vous arrange pour un premier échange. On parle de votre mariage, de vos envies, et je vous confirme ma disponibilité pour votre date.</span><span class="en">Pick a day that suits you for a first chat. We'll talk about your wedding and your vision, and I'll confirm my availability for your date.</span></p>
+    </div>
+    <div class="cal" data-call-calendar></div>
+  </section>
+
+  <!-- BOOKING / DETAILED FORM -->
+  <section class="book" id="book">
+    <div class="book__inner">
+      <div class="book__head">
+        <span class="kicker"><span class="fr">Votre demande</span><span class="en">Your enquiry</span></span>
+        <h2><span class="fr">Parlez-moi de votre mariage.</span><span class="en">Tell me about your wedding.</span></h2>
+        <p><span class="fr">Plus vous m'en dites, plus ma proposition sera juste. Réponse sous 48 h.</span><span class="en">The more you share, the more tailored my proposal. Reply within 48h.</span></p>
+      </div>
+
+      <form class="form" data-form name="reservation" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/merci.html">
+        <input type="hidden" name="form-name" value="reservation" />
+        <p style="display:none"><label>Ne pas remplir : <input name="bot-field" /></label></p>
+        <div class="field field--half">
+          <label><span class="fr">Nom</span><span class="en">Name</span></label>
+          <input type="text" name="name" required />
+        </div>
+        <div class="field field--half">
+          <label><span class="fr">Email</span><span class="en">Email</span></label>
+          <input type="email" name="email" required />
+        </div>
+        <div class="field field--half">
+          <label><span class="fr">Téléphone</span><span class="en">Phone</span></label>
+          <input type="tel" name="phone" />
+        </div>
+        <div class="field field--half">
+          <label><span class="fr">Date d'appel souhaitée</span><span class="en">Preferred call date</span></label>
+          <input type="date" name="calldate" data-call-field />
+        </div>
+        <div class="field field--half">
+          <label><span class="fr">Date du mariage (si connue)</span><span class="en">Wedding date (if known)</span></label>
+          <input type="date" name="date" />
+        </div>
+        <div class="field field--half">
+          <label><span class="fr">Prestation souhaitée</span><span class="en">Package / Service</span></label>
+          <select name="service">
+            <option value="" data-fr="Sélectionner…" data-en="Select…">Sélectionner…</option>
+            <option data-fr="Photo seule" data-en="Photo only">Photo seule</option>
+            <option data-fr="Vidéo seule" data-en="Video only">Vidéo seule</option>
+            <option data-fr="Création de contenu (reels)" data-en="Content creation (reels)">Création de contenu (reels)</option>
+            <option data-fr="Pack Photo + Vidéo" data-en="Photo + Video pack">Pack Photo + Vidéo</option>
+            <option data-fr="Pack Complet (Photo + Vidéo + Contenu)" data-en="Full pack (Photo + Video + Content)">Pack Complet (Photo + Vidéo + Contenu)</option>
+            <option data-fr="Sur mesure" data-en="Custom">Sur mesure</option>
+          </select>
+        </div>
+        <div class="field field--half">
+          <label><span class="fr">Nombre d'invités</span><span class="en">Guests</span></label>
+          <input type="number" name="guests" min="0" />
+        </div>
+        <div class="field field--half">
+          <label><span class="fr">Salle / Lieu de réception</span><span class="en">Venue / Reception room</span></label>
+          <input type="text" name="venue" />
+        </div>
+        <div class="field field--half">
+          <label><span class="fr">Budget estimé</span><span class="en">Estimated budget</span></label>
+          <select name="budget">
+            <option value="" data-fr="Sélectionner…" data-en="Select…">Sélectionner…</option>
+            <option data-fr="Moins de 2 000 €" data-en="Under €2,000">Moins de 2 000 €</option>
+            <option data-fr="2 000 – 3 500 €" data-en="€2,000 – 3,500">2 000 – 3 500 €</option>
+            <option data-fr="3 500 – 6 000 €" data-en="€3,500 – 6,000">3 500 – 6 000 €</option>
+            <option data-fr="Plus de 6 000 €" data-en="€6,000+">Plus de 6 000 €</option>
+          </select>
+        </div>
+
+        <div class="field field--full">
+          <label><span class="fr">Options &amp; expériences</span><span class="en">Options &amp; experiences</span></label>
+          <div class="opts">
+            <label class="opt"><input type="checkbox" name="options" value="Projection le soir même" /><span class="opt__box"></span>
+              <span class="opt__text"><b><span class="fr">Projection le soir même</span><span class="en">Same-day projection</span></b><small><span class="fr">Un film/diaporama diffusé pendant la soirée</span><span class="en">A film/slideshow shown during the party</span></small></span></label>
+            <label class="opt"><input type="checkbox" name="options" value="Séance avant le mariage" /><span class="opt__box"></span>
+              <span class="opt__text"><b><span class="fr">Séance avant le mariage</span><span class="en">Pre-wedding session</span></b><small><span class="fr">Engagement / save-the-date photo &amp; vidéo</span><span class="en">Engagement / save-the-date photo &amp; video</span></small></span></label>
+            <label class="opt"><input type="checkbox" name="options" value="Séance après le mariage" /><span class="opt__box"></span>
+              <span class="opt__text"><b><span class="fr">Séance après le mariage</span><span class="en">After-wedding session</span></b><small><span class="fr">Day-after / trash the dress, robe &amp; costume</span><span class="en">Day-after / trash the dress session</span></small></span></label>
+            <label class="opt"><input type="checkbox" name="options" value="Plans drone / aériens" /><span class="opt__box"></span>
+              <span class="opt__text"><b><span class="fr">Plans drone / aériens</span><span class="en">Drone / aerial shots</span></b><small><span class="fr">Pilotage certifié pour sublimer le lieu</span><span class="en">Certified piloting to elevate the venue</span></small></span></label>
+            <label class="opt"><input type="checkbox" name="options" value="Album / tirages" /><span class="opt__box"></span>
+              <span class="opt__text"><b><span class="fr">Album &amp; tirages</span><span class="en">Album &amp; prints</span></b><small><span class="fr">Livre photo haut de gamme</span><span class="en">Premium photo book</span></small></span></label>
+          </div>
+        </div>
+
+        <div class="field field--full">
+          <label><span class="fr">Votre histoire</span><span class="en">Your story</span></label>
+          <textarea name="message" rows="4"></textarea>
+        </div>
+        <div class="field field--full form__submit">
+          <button type="submit" class="contact__cta" data-magnetic>
+            <span class="fr">Envoyer &amp; réserver l'appel</span><span class="en">Send &amp; book the call</span>
+          </button>
+          <p class="form__note"><span class="fr">Ouvre votre logiciel mail avec le récapitulatif pré-rempli.</span><span class="en">Opens your email app with a pre-filled summary.</span></p>
+        </div>
+      </form>
+
+      <div class="contact__direct">
+        <a href="tel:+00000000000">+00 00 00 00 00</a>
+        <a href="mailto:contact@manelyastudio.com">contact@manelyastudio.com</a>
+        <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="colophon">
+  <span>© <span data-year></span> Manelya Studio</span>
+  <span><span class="fr">Photographe &amp; Vidéaste de mariage</span><span class="en">Wedding Photographer &amp; Filmmaker</span></span>
+  <span>contact@manelyastudio.com</span>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lenis/1.1.13/lenis.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
