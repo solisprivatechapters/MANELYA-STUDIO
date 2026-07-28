@@ -47,9 +47,10 @@
         <p><span class="fr">Plus vous m'en dites, plus ma proposition sera juste. Réponse sous 48 h.</span><span class="en">The more you share, the more tailored my proposal. Reply within 48h.</span></p>
       </div>
 
-      <form class="form" data-form name="reservation" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/merci.html">
-        <input type="hidden" name="form-name" value="reservation" />
-        <p style="display:none"><label>Ne pas remplir : <input name="bot-field" /></label></p>
+      <form class="form" name="reservation" method="POST" action="https://formspree.io/f/mykroeae">
+        <input type="hidden" name="_subject" value="Nouvelle demande de réservation — Manelya Studio" />
+        <input type="hidden" name="_next" value="https://manelyastudio.com/merci.html" />
+        <p style="display:none"><label>Ne pas remplir : <input name="_gotcha" /></label></p>
         <div class="field field--half">
           <label><span class="fr">Nom</span><span class="en">Name</span></label>
           <input type="text" name="name" required />
@@ -125,7 +126,7 @@
           <button type="submit" class="contact__cta" data-magnetic>
             <span class="fr">Envoyer &amp; réserver l'appel</span><span class="en">Send &amp; book the call</span>
           </button>
-          <p class="form__note"><span class="fr">Ouvre votre logiciel mail avec le récapitulatif pré-rempli.</span><span class="en">Opens your email app with a pre-filled summary.</span></p>
+          <p class="form__note"><span class="fr">Réponse sous 48 h. Vos informations restent confidentielles.</span><span class="en">Reply within 48h. Your details stay confidential.</span></p>
         </div>
       </form>
 

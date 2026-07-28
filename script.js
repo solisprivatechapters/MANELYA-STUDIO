@@ -181,28 +181,9 @@
     try{var d=localStorage.getItem('manelya_call'); if(d){field.value=d; localStorage.removeItem('manelya_call');}}catch(e){}
   })();
 
-  /* ---------------- BOOKING / CONTACT FORM -> EMAIL ---------------- */
-  var form=document.querySelector('[data-form]');
-  if(form){
-    form.addEventListener('submit',function(e){
-      // On a real host, a Netlify form submits natively (email notification). Only
-      // fall back to the pre-filled email when testing locally (file:// protocol).
-      if(form.hasAttribute('data-netlify') && location.protocol!=='file:') return;
-      e.preventDefault();
-      var f=form, en=body.classList.contains('lang-en');
-      function v(n){return (f.elements[n]&&f.elements[n].value.trim())||'—';}
-      var L=en
-        ? {sub:'Call request — Manelya Studio',name:'Name',email:'Email',phone:'Phone',call:'Preferred call date',date:'Wedding date',service:'Package / Service',guests:'Guests',venue:'Venue / Room',budget:'Budget',options:'Options',msg:'Your story'}
-        : {sub:'Demande d\'appel — Manelya Studio',name:'Nom',email:'Email',phone:'Téléphone',call:'Date d\'appel souhaitée',date:'Date du mariage',service:'Prestation / Pack',guests:'Invités',venue:'Salle / Lieu',budget:'Budget',options:'Options',msg:'Votre histoire'};
-      var opts=[];
-      f.querySelectorAll('input[name="options"]:checked').forEach(function(c){opts.push(c.value);});
-      var lines=[L.name+': '+v('name'),L.email+': '+v('email'),L.phone+': '+v('phone'),
-        L.call+': '+v('calldate'),L.date+': '+v('date'),L.service+': '+v('service'),
-        L.guests+': '+v('guests'),L.venue+': '+v('venue'),L.budget+': '+v('budget'),
-        L.options+': '+(opts.length?opts.join(', '):'—'),'',L.msg+':',v('message')].join('\n');
-      window.location.href='mailto:contact@manelyastudio.com?subject='+encodeURIComponent(L.sub)+'&body='+encodeURIComponent(lines);
-    });
-  }
+  /* ---------------- BOOKING / CONTACT FORM ----------------
+     The form now posts natively to Formspree (see action="" in reservation.html).
+     No JS interception, no mailto — it just submits like a normal form. */
 
   setLang(loadLang());
 
