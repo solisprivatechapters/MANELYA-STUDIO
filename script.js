@@ -181,9 +181,32 @@
     try{var d=localStorage.getItem('manelya_call'); if(d){field.value=d; localStorage.removeItem('manelya_call');}}catch(e){}
   })();
 
-  /* ---------------- BOOKING / CONTACT FORM ----------------
-     The form now posts natively to Formspree (see action="" in reservation.html).
-     No JS interception, no mailto — it just submits like a normal form. */
+  /* ---------------- BOOKING / CONTACT FORM -> Formspree (AJAX) ----------------
+     Submits to Formspree in the background, then redirects to our own thank-you
+     page (works on the free plan — no paid "Redirect" feature needed). */
+  var fsForm=document.querySelector('form[action*="formspree.io"]');
+  if(fsForm){
+    fsForm.addEventListener('submit',function(e){
+      e.preventDefault();
+      var btn=fsForm.querySelector('[type="submit"]');
+      var en=body.classList.contains('lang-en');
+      if(btn){btn.disabled=true;btn.style.opacity='.6';}
+      fetch(fsForm.action,{
+        method:'POST',
+        body:new FormData(fsForm),
+        headers:{'Accept':'application/json'}
+      }).then(function(r){
+        if(r.ok){ window.location.href='merci.html'; }
+        else{
+          alert(en?'Something went wrong. Please try again or email contact@manelyastudio.com':'Une erreur est survenue. Réessayez ou écrivez à contact@manelyastudio.com');
+          if(btn){btn.disabled=false;btn.style.opacity='1';}
+        }
+      }).catch(function(){
+        alert(en?'Connection failed. Please try again.':'Connexion impossible. Réessayez.');
+        if(btn){btn.disabled=false;btn.style.opacity='1';}
+      });
+    });
+  }
 
   setLang(loadLang());
 
