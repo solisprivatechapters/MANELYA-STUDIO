@@ -18,6 +18,27 @@
     colo.appendChild(legal);
   }
 
+  /* ---------------- MOBILE MENU (burger) ---------------- */
+  var mh=document.querySelector('.masthead');
+  if(mh && !mh.querySelector('.burger')){
+    var burger=document.createElement('button');
+    burger.className='burger';
+    burger.setAttribute('aria-label','Menu');
+    burger.innerHTML='<span></span><span></span><span></span>';
+    mh.appendChild(burger);
+    function closeNav(){body.classList.remove('nav-open');burger.setAttribute('aria-expanded','false');}
+    burger.addEventListener('click',function(){
+      var open=body.classList.toggle('nav-open');
+      burger.setAttribute('aria-expanded',open?'true':'false');
+    });
+    // close when a menu link or language button is tapped
+    mh.querySelectorAll('.tabs a, .lang button').forEach(function(el){
+      el.addEventListener('click',closeNav);
+    });
+    // close on Escape
+    addEventListener('keydown',function(e){if(e.key==='Escape')closeNav();});
+  }
+
   /* ---------------- ART DIRECTION: curtain + cursor + header ---------------- */
   // Transition curtain (covers on load, lifts up — elegant reveal on every page)
   var curtain=document.createElement('div');
