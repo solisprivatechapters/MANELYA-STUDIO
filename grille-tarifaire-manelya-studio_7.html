@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Manelya Studio — Grille tarifaire</title>
+<style>
+  :root{
+    --ink:#111111;
+    --line:#e4e4e4;
+    --muted:#5c5c5c;
+    --bg:#ffffff;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    color:var(--ink);
+    padding:48px 24px;
+  }
+  .brand{
+    text-align:center;
+    margin-bottom:40px;
+  }
+  .brand h1{
+    font-size:14px;
+    letter-spacing:4px;
+    font-weight:600;
+    margin:0 0 4px 0;
+  }
+  .brand p{
+    color:var(--muted);
+    font-size:13px;
+    margin:0;
+  }
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    max-width:1100px;
+    margin:0 auto;
+  }
+  .card{
+    border:1px solid var(--line);
+    padding:40px 32px;
+  }
+  .card:not(:last-child){
+    border-right:none;
+  }
+  .card h2{
+    font-size:26px;
+    letter-spacing:1px;
+    margin:0 0 24px 0;
+  }
+  .tabs{
+    display:inline-flex;
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:4px;
+    margin-bottom:28px;
+  }
+  .tab{
+    border:none;
+    background:transparent;
+    padding:8px 16px;
+    border-radius:999px;
+    font-size:14px;
+    color:var(--ink);
+    cursor:pointer;
+    font-family:inherit;
+  }
+  .tab.active{
+    background:var(--ink);
+    color:#fff;
+  }
+  .price{
+    font-size:44px;
+    font-weight:600;
+    margin:0;
+  }
+  .duration{
+    color:var(--muted);
+    font-size:14px;
+    margin:4px 0 4px 0;
+  }
+  .region-note{
+    color:var(--muted);
+    font-size:13px;
+    margin:0 0 24px 0;
+    font-style:italic;
+  }
+  .region-select-wrap{
+    text-align:center;
+    margin:0 auto 40px auto;
+    max-width:1100px;
+  }
+  .region-select-wrap .region-label{
+    font-size:12px;
+    letter-spacing:2px;
+    color:var(--muted);
+    margin-bottom:12px;
+    text-transform:uppercase;
+  }
+  #locationSelect{
+    width:100%;
+    max-width:360px;
+    border:1px solid var(--line);
+    padding:12px 16px;
+    font-size:15px;
+    font-family:inherit;
+    border-radius:999px;
+    background:#fff;
+    color:var(--ink);
+    text-align:center;
+    text-align-last:center;
+    cursor:pointer;
+  }
+  .region-sub{
+    color:var(--muted);
+    font-size:12px;
+    margin-top:12px;
+  }
+  hr{
+    border:none;
+    border-top:1px solid var(--line);
+    margin-bottom:24px;
+  }
+  ul{
+    list-style:none;
+    padding:0;
+    margin:0 0 32px 0;
+  }
+  li{
+    color:var(--muted);
+    font-size:15px;
+    line-height:1.6;
+    padding:6px 0;
+  }
+  button.cta{
+    width:100%;
+    background:var(--ink);
+    color:#fff;
+    border:none;
+    padding:16px 0;
+    border-radius:999px;
+    font-size:15px;
+    cursor:pointer;
+    font-family:inherit;
+  }
+  @media (max-width:760px){
+    .grid{grid-template-columns:1fr;}
+    .card:not(:last-child){border-right:1px solid var(--line);border-bottom:none;}
+    .options-grid{grid-template-columns:1fr !important;}
+  }
+  .options{
+    max-width:1100px;
+    margin:56px auto 0 auto;
+    border:1px solid var(--line);
+    padding:40px 32px;
+  }
+  .options h3{
+    font-size:14px;
+    letter-spacing:3px;
+    font-weight:600;
+    margin:0 0 24px 0;
+    text-align:center;
+  }
+  .options-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px 32px;
+  }
+  .option-item{
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+    font-size:15px;
+    color:var(--ink);
+    padding:8px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .option-item::before{
+    content:"+";
+    color:var(--muted);
+    font-weight:600;
+  }
+  .overlay{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(17,17,17,0.55);
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    z-index:100;
+  }
+  .overlay.open{
+    display:flex;
+  }
+  .modal{
+    background:#fff;
+    max-width:420px;
+    width:100%;
+    padding:36px 32px;
+    position:relative;
+  }
+  .modal h4{
+    font-size:20px;
+    margin:0 0 4px 0;
+  }
+  .modal .modal-sub{
+    color:var(--muted);
+    font-size:14px;
+    margin:0 0 24px 0;
+  }
+  .modal label{
+    display:block;
+    font-size:13px;
+    color:var(--muted);
+    margin:16px 0 6px 0;
+  }
+  .modal input{
+    width:100%;
+    border:1px solid var(--line);
+    padding:12px 14px;
+    font-size:15px;
+    font-family:inherit;
+    border-radius:6px;
+  }
+  .modal .close{
+    position:absolute;
+    top:16px;
+    right:16px;
+    border:none;
+    background:none;
+    font-size:20px;
+    cursor:pointer;
+    color:var(--muted);
+    line-height:1;
+  }
+  .modal .send{
+    width:100%;
+    margin-top:28px;
+    background:var(--ink);
+    color:#fff;
+    border:none;
+    padding:15px 0;
+    border-radius:999px;
+    font-size:15px;
+    cursor:pointer;
+    font-family:inherit;
+  }
+</style>
+</head>
+<body>
+
+<div class="brand">
+  <h1>MANELYA STUDIO</h1>
+  <p>Tarifs frais de déplacement inclus jusqu'à 90 km A/R (départ Marignane)</p>
+</div>
+
+<div class="region-select-wrap">
+  <div class="region-label">Lieu de la prestation</div>
+  <select id="locationSelect"></select>
+  <div class="region-sub" id="regionSub"></div>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<div class="options">
+  <h3>OPTIONS EN SUPPLÉMENT</h3>
+  <div class="options-grid">
+    <div class="option-item">Drone</div>
+    <div class="option-item">Séquence émotion ou engagement</div>
+    <div class="option-item">Book impression papier</div>
+    <div class="option-item">Heure supplémentaire</div>
+    <div class="option-item">Diffusion sur écran géant cinéma</div>
+    <div class="option-item">Photobooth</div>
+    <div class="option-item">Impression instantanée</div>
+  </div>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <button class="close" id="closeModal">&times;</button>
+    <h4 id="modalTitle">Demande de devis</h4>
+    <p class="modal-sub" id="modalSub"></p>
+
+    <label for="fName">Nom et prénom</label>
+    <input type="text" id="fName" placeholder="Ex : Camille Dupont">
+
+    <label for="fEmail">Email</label>
+    <input type="email" id="fEmail" placeholder="vous@email.com">
+
+    <label for="fPhone">Téléphone</label>
+    <input type="tel" id="fPhone" placeholder="06 12 34 56 78">
+
+    <label for="fGuests">Nombre d'invités</label>
+    <input type="number" id="fGuests" min="1" placeholder="Ex : 80">
+
+    <button class="send" id="sendQuote">Envoyer la demande</button>
+    <p class="modal-sub" id="formStatus" style="margin-top:14px;text-align:center;"></p>
+  </div>
+</div>
+
+<script>
+const FORMSPREE_ENDPOINT = "https://formspree.io/f/xjybnndo";
+const data = {
+  PHOTO: {
+    Essentielle: { price: 1590, duration: "8 h de couverture",
+      features: ["Couverture de 8 h","+250 photos retouchées","Galerie privée","Frais de déplacement inclus"] },
+    Complète: { price: 2090, duration: "11 h de couverture",
+      features: ["Couverture de 11 h","+400 photos retouchées","Galerie privée","Frais de déplacement inclus"] },
+    Premium: { price: 2690, duration: "14 h de couverture",
+      features: ["Couverture de 14 h","+600 photos retouchées","Séquence engagement (séance photo avant mariage idéalement 3 semaines avant le mariage)","Galerie privée","Frais de déplacement inclus"] },
+  },
+  FILM: {
+    Essentielle: { price: 1990, duration: "8 h de couverture",
+      features: ["Couverture de 8 h","Montage d'un film long","Drone","Galerie privée","Frais de déplacement inclus"] },
+    Complète: { price: 2590, duration: "11 h de couverture",
+      features: ["Couverture de 11 h","Montage d'un film long","Teaser court","Drone","Galerie privée","Frais de déplacement inclus"] },
+    Premium: { price: 3290, duration: "14 h de couverture",
+      features: ["Couverture de 14 h","Montage d'un film long","Teaser court","Séquence émotion (teaser diffusé le soir du mariage)","Drone","Galerie privée","Frais de déplacement inclus"] },
+  },
+  "PHOTO ET FILM": {
+    Essentielle: { price: 2990, duration: "8 h de couverture",
+      features: ["Couverture de 8 h","+250 photos retouchées","Montage d'un film long","Drone","Galerie privée","Frais de déplacement inclus"] },
+    Complète: { price: 3990, duration: "11 h de couverture",
+      features: ["Couverture de 11 h","+400 photos retouchées","Montage d'un film long","Teaser court","Drone","Galerie privée","Frais de déplacement inclus"] },
+    Premium: { price: 5290, duration: "14 h de couverture",
+      features: ["Couverture de 14 h","+600 photos retouchées","Montage d'un film long","Teaser court","Séquence émotion (teaser diffusé le soir du mariage)","Drone","Galerie privée","Frais de déplacement inclus"] },
+  }
+};
+
+// Chaque ville/pays a un tarif de déplacement fixe, tout compris, déjà calculé.
+// Classées par zone pour l'affichage dans le menu (optgroup), mais un seul champ à choisir.
+const LOCATION_GROUPS = [
+  { zone: "Sud de la France", note: "Frais de déplacement inclus",
+    cities: [
+      { name: "Marseille", fee: 0 },
+      { name: "Aix-en-Provence", fee: 0 },
+      { name: "Avignon", fee: 60 },
+      { name: "Toulon", fee: 60 },
+      { name: "Arles", fee: 60 },
+      { name: "Montpellier", fee: 90 },
+      { name: "Nice", fee: 150 },
+    ]},
+  { zone: "Paris", note: "Frais de déplacement inclus",
+    cities: [
+      { name: "Paris", fee: 350 },
+    ]},
+  { zone: "Corse", note: "Frais de déplacement inclus",
+    cities: [
+      { name: "Corse", fee: 350 },
+    ]},
+  { zone: "Europe", note: "Frais de déplacement inclus",
+    cities: [
+      { name: "Italie", fee: 500 },
+      { name: "Espagne", fee: 500 },
+      { name: "Portugal", fee: 500 },
+      { name: "Grèce", fee: 500 },
+      { name: "Royaume-Uni", fee: 600 },
+      { name: "Allemagne", fee: 600 },
+      { name: "Suisse", fee: 600 },
+      { name: "Belgique / Pays-Bas / Luxembourg", fee: 600 },
+    ]},
+  { zone: "Afrique du Nord", note: "Frais de déplacement inclus",
+    cities: [
+      { name: "Maroc", fee: 380 },
+      { name: "Tunisie", fee: 380 },
+    ]},
+  { zone: "Autres destinations", note: "Frais de déplacement inclus",
+    cities: [
+      { name: "Autre pays (hors Europe)", fee: 900 },
+    ]},
+];
+
+// Table de correspondance lieu -> tarif, pour un accès direct
+const LOCATION_FEES = {};
+LOCATION_GROUPS.forEach(g => g.cities.forEach(c => { LOCATION_FEES[c.name] = c.fee; }));
+
+const tiers = ["Essentielle","Complète","Premium"];
+const grid = document.getElementById("grid");
+const state = { location: "Marseille" };
+
+function formatPrice(n){
+  return n.toLocaleString('fr-FR') + " €";
+}
+
+function currentFee(){
+  return LOCATION_FEES[state.location] || 0;
+}
+
+Object.keys(data).forEach(col => {
+  state[col] = "Essentielle";
+
+  const card = document.createElement("div");
+  card.className = "card";
+
+  const h2 = document.createElement("h2");
+  h2.textContent = col;
+  card.appendChild(h2);
+
+  const tabsWrap = document.createElement("div");
+  tabsWrap.className = "tabs";
+  tiers.forEach(t => {
+    const btn = document.createElement("button");
+    btn.className = "tab" + (t === state[col] ? " active" : "");
+    btn.textContent = t;
+    btn.onclick = () => { state[col] = t; render(col); };
+    tabsWrap.appendChild(btn);
+  });
+  card.appendChild(tabsWrap);
+
+  const price = document.createElement("p");
+  price.className = "price";
+  card.appendChild(price);
+
+  const duration = document.createElement("p");
+  duration.className = "duration";
+  card.appendChild(duration);
+
+  const regionNote = document.createElement("p");
+  regionNote.className = "region-note";
+  card.appendChild(regionNote);
+
+  card.appendChild(document.createElement("hr"));
+
+  const ul = document.createElement("ul");
+  card.appendChild(ul);
+
+  const cta = document.createElement("button");
+  cta.className = "cta";
+  cta.textContent = "Devis instantané";
+  cta.onclick = () => openModal(col);
+  card.appendChild(cta);
+
+  grid.appendChild(card);
+
+  card.dataset.col = col;
+  card._refs = { tabsWrap, price, duration, regionNote, ul };
+});
+
+function render(col){
+  const card = [...grid.children].find(c => c.dataset.col === col);
+  const { tabsWrap, price, duration, regionNote, ul } = card._refs;
+  const tier = data[col][state[col]];
+  const fee = currentFee();
+
+  [...tabsWrap.children].forEach(btn => {
+    btn.classList.toggle("active", btn.textContent === state[col]);
+  });
+
+  price.textContent = formatPrice(tier.price + fee);
+  duration.textContent = tier.duration;
+  regionNote.textContent = "Frais de déplacement inclus";
+
+  ul.innerHTML = "";
+  tier.features.forEach(f => {
+    const li = document.createElement("li");
+    li.textContent = f;
+    ul.appendChild(li);
+  });
+}
+
+function renderAll(){
+  Object.keys(data).forEach(render);
+}
+
+// Sélecteur unique de lieu (villes/pays classés par zone, calcul automatique)
+const locationSelect = document.getElementById("locationSelect");
+const regionSub = document.getElementById("regionSub");
+
+LOCATION_GROUPS.forEach(g => {
+  const optgroup = document.createElement("optgroup");
+  optgroup.label = g.zone;
+  g.cities.forEach(c => {
+    const opt = document.createElement("option");
+    opt.value = c.name;
+    opt.textContent = c.name;
+    optgroup.appendChild(opt);
+  });
+  locationSelect.appendChild(optgroup);
+});
+locationSelect.value = state.location;
+
+locationSelect.onchange = () => {
+  state.location = locationSelect.value;
+  updateRegionSub();
+  renderAll();
+};
+
+function updateRegionSub(){
+  regionSub.textContent = "Frais de déplacement inclus";
+}
+
+updateRegionSub();
+renderAll();
+
+const overlay = document.getElementById("overlay");
+const modalTitle = document.getElementById("modalTitle");
+const modalSub = document.getElementById("modalSub");
+let currentQuote = null;
+
+function openModal(col){
+  const tier = state[col];
+  const info = data[col][tier];
+  const fee = currentFee();
+  const regionLabel = state.location;
+  const totalLabel = formatPrice(info.price + fee);
+  const totalForForm = formatPrice(info.price + fee);
+
+  currentQuote = { col, tier, price: info.price, duration: info.duration, region: regionLabel, totalForForm };
+
+  modalTitle.textContent = "Demande de devis";
+  modalSub.textContent = `${col} — ${tier} · ${regionLabel} · ${totalLabel} · ${info.duration}`;
+
+  ["fName","fEmail","fPhone","fGuests"].forEach(id => document.getElementById(id).value = "");
+  overlay.classList.add("open");
+}
+
+function closeModal(){
+  overlay.classList.remove("open");
+}
+
+document.getElementById("closeModal").onclick = closeModal;
+overlay.onclick = (e) => { if (e.target === overlay) closeModal(); };
+
+document.getElementById("sendQuote").onclick = async () => {
+  const name = document.getElementById("fName").value.trim();
+  const email = document.getElementById("fEmail").value.trim();
+  const phone = document.getElementById("fPhone").value.trim();
+  const guests = document.getElementById("fGuests").value.trim();
+  const status = document.getElementById("formStatus");
+  const sendBtn = document.getElementById("sendQuote");
+
+  if (!name || !email || !guests){
+    status.textContent = "Merci de renseigner au moins le nom, l'email et le nombre d'invités.";
+    status.style.color = "#c0392b";
+    return;
+  }
+
+  sendBtn.disabled = true;
+  sendBtn.textContent = "Envoi en cours...";
+  status.textContent = "";
+
+  const payload = new FormData();
+  payload.append("Formule", `${currentQuote.col} (${currentQuote.tier})`);
+  payload.append("Zone de prestation", currentQuote.region);
+  payload.append("Prix total estimé", currentQuote.totalForForm);
+  payload.append("Durée", currentQuote.duration);
+  payload.append("Nom", name);
+  payload.append("Email", email);
+  payload.append("Téléphone", phone || "non renseigné");
+  payload.append("Nombre d'invités", guests);
+
+  try {
+    const res = await fetch(FORMSPREE_ENDPOINT, {
+      method: "POST",
+      headers: { "Accept": "application/json" },
+      body: payload
+    });
+
+    if (res.ok){
+      status.textContent = "Demande envoyée ✓ Nous revenons vers vous rapidement.";
+      status.style.color = "#1a7a3c";
+      setTimeout(closeModal, 1800);
+    } else {
+      status.textContent = "Une erreur est survenue. Merci de réessayer.";
+      status.style.color = "#c0392b";
+    }
+  } catch(err){
+    status.textContent = "Une erreur est survenue. Merci de réessayer.";
+    status.style.color = "#c0392b";
+  }
+
+  sendBtn.disabled = false;
+  sendBtn.textContent = "Envoyer la demande";
+};
+
+</script>
+
+</body>
+</html>
